@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HUSH | Minimalist Luxury</title>
+    <style>
+        :root {
+            --pink: #f7a1b5;
+            --white: #ffffff;
+            --light-gray: #f2f2f2;
+            --dark: #222;
+            --glass: rgba(255, 255, 255, 0.7);
+            --shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        body {
+            background-color: var(--white);
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+
+        /* --- Navbar --- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2rem 5%;
+            position: fixed;
+            width: 100%;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            flex: 1;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .brand-logo {
+            flex: 1;
+            text-align: center;
+            font-weight: 800;
+            font-size: 1.8rem;
+            letter-spacing: 8px;
+        }
+
+        .nav-icons {
+            flex: 1;
+            text-align: right;
+            font-size: 1.2rem;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background: radial-gradient(circle at 50% 50%, #fff 0%, #f9f9f9 100%);
+            padding-top: 80px;
+        }
+
+        .bg-text {
+            position: absolute;
+            font-size: 18vw;
+            font-weight: 900;
+            color: var(--light-gray);
+            opacity: 0.5;
+            z-index: 1;
+            letter-spacing: -10px;
+            pointer-events: none;
+        }
+
+        /* CSS Bag Generation */
+        .bag-container {
+            width: 300px;
+            height: 350px;
+            position: relative;
+            z-index: 2;
+            filter: drop-shadow(0 30px 50px rgba(0,0,0,0.15));
+        }
+
+        .bag-handle {
+            width: 120px;
+            height: 100px;
+            border: 12px solid #ddd;
+            border-bottom: none;
+            border-radius: 60px 60px 0 0;
+            position: absolute;
+            top: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(to bottom, #eee, #ccc);
+        }
+
+        .bag-body {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--pink) 0%, #e08ea2 100%);
+            border-radius: 40px 40px 80px 80px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: inset -10px -10px 30px rgba(0,0,0,0.1), 
+                        inset 10px 10px 30px rgba(255,255,255,0.3);
+        }
+
+        .hero-content {
+            z-index: 3;
+            text-align: center;
+            margin-top: 40px;
+            max-width: 400px;
+        }
+
+        .hero-content p {
+            font-weight: 300;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            color: #666;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            border-radius: 50px;
+            border: 1px solid var(--dark);
+            background: none;
+            text-transform: uppercase;
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: var(--dark);
+            color: white;
+        }
+
+        /* --- New Arrivals --- */
+        .arrivals {
+            padding: 100px 5%;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            letter-spacing: 5px;
+            margin-bottom: 40px;
+        }
+
+        .tabs {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 60px;
+            font-size: 0.8rem;
+            color: #999;
+        }
+
+        .tab.active {
+            color: var(--dark);
+            border-bottom: 1px solid var(--dark);
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .card {
+            background: var(--light-gray);
+            padding: 40px;
+            border-radius: 40px;
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover { transform: translateY(-10px); }
+
+        .badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.6rem;
+            font-weight: bold;
+        }
+
+        .bag-thumb {
+            width: 120px;
+            height: 140px;
+            margin: 0 auto 30px;
+            border-radius: 10px 10px 30px 30px;
+            position: relative;
+        }
+
+        .bag-thumb::before {
+            content: '';
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 30px;
+            border: 5px solid rgba(0,0,0,0.1);
+            border-bottom: none;
+            border-radius: 25px 25px 0 0;
+        }
+
+        /* --- About Section --- */
+        .about {
+            display: flex;
+            padding: 100px 10%;
+            align-items: center;
+            gap: 80px;
+            background: #fafafa;
+        }
+
+        .about-text { flex: 1; }
+        .about-text h2 { font-size: 3rem; margin-bottom: 20px; }
+        .about-text p { color: #777; line-height: 1.8; }
+
+        .about-visual {
+            flex: 1;
+            height: 400px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .metallic-blob {
+            width: 300px;
+            height: 300px;
+            background: linear-gradient(45deg, #ddd, #fff, #bbb);
+            border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+            filter: blur(2px);
+            box-shadow: 0 0 50px rgba(0,0,0,0.1);
+        }
+
+        /* --- Brand / Collection --- */
+        .brand-footer {
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background: var(--pink);
+            overflow: hidden;
+            margin-top: 100px;
+        }
+
+        .footer-bg-text {
+            font-size: 25vw;
+            color: rgba(255,255,255,0.2);
+            font-weight: 900;
+        }
+
+        .floating-card {
+            position: absolute;
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            max-width: 200px;
+            transform: rotate(-5deg);
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .about { flex-direction: column; }
+            .bg-text { font-size: 30vw; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-links">
+            <a href="#">Explore</a>
+            <a href="#">Collections</a>
+            <a href="#">About</a>
+        </div>
+        <div class="brand-logo">HUSH</div>
+        <div class="nav-icons">
+            <span>&#9093;</span>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="bg-text">your voice</div>
+        <div class="bag-container">
+            <div class="bag-handle"></div>
+            <div class="bag-body"></div>
+        </div>
+        <div class="hero-content">
+            <p>Each HUSH brand bag is the perfect combination of creativity and practicality.</p>
+            <button class="btn">Learn more</button>
+        </div>
+    </section>
+
+    <section class="arrivals">
+        <h2 class="section-title">NEW ARRIVALS</h2>
+        <div class="tabs">
+            <span class="tab">Bloggers' Choice</span>
+            <span class="tab active">New Arrivals</span>
+            <span class="tab">Bestsellers</span>
+        </div>
+
+        <div class="product-grid">
+            <div class="card">
+                <span class="badge">ECO</span>
+                <div class="bag-thumb" style="background: var(--dark);"></div>
+                <h3>Onyx Matte</h3>
+                <p style="margin: 10px 0 20px; opacity: 0.6;">$240.00</p>
+                <button class="btn">Learn more</button>
+            </div>
+            <div class="card">
+                <span class="badge">ECO</span>
+                <div class="bag-thumb" style="background: var(--white); box-shadow: 0 5px 15px rgba(0,0,0,0.05);"></div>
+                <h3>Pearl White</h3>
+                <p style="margin: 10px 0 20px; opacity: 0.6;">$280.00</p>
+                <button class="btn">Learn more</button>
+            </div>
+            <div class="card">
+                <span class="badge">ECO</span>
+                <div class="bag-thumb" style="background: var(--pink);"></div>
+                <h3>Soft Petal</h3>
+                <p style="margin: 10px 0 20px; opacity: 0.6;">$220.00</p>
+                <button class="btn">Learn more</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="about">
+        <div class="about-text">
+            <h2>Innovation in every stitch.</h2>
+            <p>Our design philosophy merges futuristic aesthetics with high-end luxury. We believe that silence speaks louder than words—minimalist designs for the modern visionary.</p>
+        </div>
+        <div class="about-visual">
+            <div class="metallic-blob"></div>
+            <div style="position: absolute; width: 40px; height: 40px; background: var(--pink); top: 20%; left: 20%; border-radius: 8px;"></div>
+        </div>
+    </section>
+
+    <section class="brand-footer">
+        <div class="footer-bg-text">HUSH</div>
+        <div class="floating-card">
+            <p style="font-size: 0.7rem; letter-spacing: 1px;">AUTUMN '26</p>
+            <h4 style="margin-top: 10px;">The Future Collection</h4>
+        </div>
+    </section>
+
+</body>
+</html>
